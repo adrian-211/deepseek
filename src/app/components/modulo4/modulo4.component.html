@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reflexión y Evaluación - Inteligencia Artificial</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #00eeff, #002f86);
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+    }
+
+    .navbar-custom {
+      background: linear-gradient(to right, #3b5998, #8e44ad);
+    }
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: white;
+      font-weight: bold;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: #ffe58f;
+    }
+
+    .section-card {
+      background-color: #f0f8ff;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      padding: 30px;
+      margin-bottom: 30px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .section-header i {
+      font-size: 1.5rem;
+      color: #6c5ce7;
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #3f51b5;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      z-index: 999;
+    }
+
+    .floating-btn:hover {
+      background-color: #303f9f;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(45deg, #00bcd4, #3f51b5);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(45deg, #00acc1, #3949ab);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+      border-radius: 10px;
+      min-height: 600px;
+    }
+
+    .highlight {
+      background: #e3f2fd;
+      padding: 15px;
+      border-left: 5px solid #2196f3;
+      margin: 20px 0;
+      border-radius: 10px;
+    }
+
+    .highlight strong {
+      color: #0d47a1;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: #007bff;
+    }
+
+    a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+    .section-card.reflection {
+  background-color: rgba(240, 248, 255, 0.95); /* blanco translúcido */
+  border-radius: 15px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  padding: 30px;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease;
+}
+
+.section-card.reflection::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://img.freepik.com/foto-gratis/tecnologia-fondo-toque-humano-nueva-version-moderna-creacion-adan_23-2149323910.jpg?w=1380&t=st=1686281916~exp=1686282516~hmac=17d4be26ee5e5a360cfb54b99ca88c4e0dd349dc355d1be5762263b64539ad14');
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: contain;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-card.reflection > * {
+  position: relative;
+  z-index: 1;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><i class="fas fa-lightbulb"></i> Módulos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarModules">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarModules">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo1']"><i class="fas fa-home"></i> Módulo 1</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo2']"><i class="fas fa-briefcase"></i> Módulo 2</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo3']"><i class="fas fa-brain"></i> Módulo 3</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo4']"><i class="fas fa-cogs"></i> Módulo 4</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo5']"><i class="fas fa-info-circle"></i> Créditos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+
+    <!-- Reflexión -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-lightbulb"></i>
+        <h2 class="mb-0">🧠 Reflexionando sobre lo aprendido: IA en nuestra vida</h2>
+      </div>
+      <p>La inteligencia artificial nos acompaña en muchas actividades diarias y nos ayuda a aprender de manera interactiva. A lo largo de esta página, exploramos cómo la IA está presente en nuestra rutina, cómo distinguir entre IA y humanos, y hasta creamos contenido con herramientas de IA.</p>
+      <div class="highlight">
+        <p><strong>📌 Ahora repasemos lo más importante:</strong></p>
+        <ul>
+          <li>✔️ <strong>La IA está en todas partes</strong>: Desde asistentes de voz hasta videojuegos.</li>
+          <li>✔️ <strong>Las máquinas aprenden</strong>: Analizan información y mejoran.</li>
+          <li>✔️ <strong>IA ≠ Humanos</strong>: La creatividad, emociones y pensamiento crítico siguen siendo únicos de las personas.</li>
+          <li>✔️ <strong>Uso responsable</strong>: Usar la IA como apoyo sin depender, cuidando nuestra privacidad.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Preguntas de reflexión -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-comments"></i>
+        <h4 class="mb-0">🔍 Piensa en tu experiencia</h4>
+      </div>
+      <ul>
+        <li>🌟 ¿Cuál fue tu parte favorita de este aprendizaje?</li>
+        <li>🌟 ¿Has notado más herramientas de IA en tu entorno desde que comenzaste esta exploración?</li>
+        <li>🌟 ¿Cómo crees que la IA te puede ayudar en el futuro?</li>
+      </ul>
+    </div>
+
+    <!-- Evaluación final -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-pen-alt"></i>
+        <h4 class="mb-0">🌟 Evaluación final: Pon a prueba tu conocimiento</h4>
+      </div>
+      <p>Ha llegado el momento de demostrar cuánto sabes sobre la inteligencia artificial. Responde estas preguntas y verifica tu comprensión:</p>
+      <iframe src="https://quizizz.com/embed/quiz/6846837cbc5113d482f3ad10" title="Quiz IA" allowfullscreen></iframe>
+      <p class="text-end mt-2"><a href="https://quizizz.com/admin?source=embedFrame" target="_blank">Explora más en Quizizz.</a></p>
+    </div>
+
+    <!-- Cierre motivacional -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-award"></i>
+        <h4 class="mb-0">✅ ¡Comparte tu resultado!</h4>
+      </div>
+      <p>Al finalizar, usa <a href="https://chat.deepseek.com" target="_blank">DeepSeek</a> para generar un mensaje divertido sobre tu puntaje y crea tu propio meme con una imagen en Canva o DALL·E.</p>
+      <ul>
+        <li><em>"¡Acertaste 9/10! ¡Eres casi una IA en persona! 🤓"</em></li>
+        <li><em>"Solo 4/10... ¡pero vas en buen camino! 🌱"</em></li>
+      </ul>
+      <p class="mt-3"><strong>📢 ¡Felicidades por completar este viaje de aprendizaje sobre IA! 🚀</strong></p>
+    </div>
+
+    <!-- Navegación -->
+    <section class="text-center mt-4 mb-5">
+      <a href="modulo3" class="btn btn-gradient me-3">⬅ Anterior</a>
+      <a href="modulo5" class="btn btn-gradient">Siguiente ➡</a>
+    </section>
+  </div>
+
+  <!-- Botón flotante -->
+  <a href="https://chat.deepseek.com" target="_blank" class="floating-btn" title="Asistente IA (DeepSeek)">
+    <i class="fas fa-robot"></i>
+  </a>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿IA o Humano?</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #43cea2, #185a9d); /* celeste-turquesa y rosa pálido */
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar-custom {
+      background: linear-gradient(to right, #43cea2, #185a9d);
+    }
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: white;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: #ffe58f;
+    }
+
+    .section-card {
+      background-color: #ffffffdd;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      margin-bottom: 30px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-header i {
+      font-size: 1.5rem;
+      color: #2d9cdb;
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #2d9cdb;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+    }
+
+    .floating-btn:hover {
+      background-color: #227cad;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(45deg, #43cea2, #185a9d);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(45deg, #2bb696, #12477f);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  
+   <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><i class="fas fa-lightbulb"></i> Módulos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarModules">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarModules">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo1']"><i class="fas fa-home"></i> Módulo 1</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo2']"><i class="fas fa-briefcase"></i> Módulo 2</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo3']"><i class="fas fa-brain"></i> Módulo 3</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo4']"><i class="fas fa-cogs"></i> Módulo 4</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo5']"><i class="fas fa-info-circle"></i> Créditos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+
+    <!-- Introducción -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-brain"></i>
+        <h2 class="mb-0">¿IA o Humano?</h2>
+      </div>
+      <p>¿Puedes distinguir si una acción fue hecha por una Inteligencia Artificial o por un ser humano? ¡Pon a prueba tu intuición en este divertido juego!</p>
+    </div>
+
+    <!-- Sección: Importancia -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-lightbulb"></i>
+        <h4 class="mb-0">¿Por qué es importante este ejercicio?</h4>
+      </div>
+      <p>Este juego no solo es divertido, sino que también nos ayuda a entender cómo funciona la IA y qué la diferencia de los humanos. Así, podemos usarla de manera responsable y aprovechar sus beneficios sin dejar de valorar la creatividad única de las personas.</p>
+    </div>
+
+    <!-- Sección: Consejos -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-tips"></i>
+        <h4 class="mb-0">🧠 Consejos para mejorar en el quiz</h4>
+      </div>
+      <ul>
+        <li>✔️ Observa bien los detalles: ¿parece demasiado perfecto o repetitivo? Tal vez sea IA.</li>
+        <li>✔️ Piensa en el estilo creativo: la IA sigue patrones, mientras que los humanos tienen más variedad.</li>
+        <li>✔️ Recuerda que la IA aprende de ejemplos, pero no tiene sentimientos ni intuición como nosotros.</li>
+      </ul>
+    </div>
+
+    <!-- Actividad interactiva: Quiz Educaplay -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-gamepad"></i>
+        <h4 class="mb-0">Actividad Interactiva</h4>
+      </div>
+      <p>Responde las 10 preguntas del quiz y descubre qué tan experto eres identificando acciones humanas y artificiales.</p>
+      <iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen height="690" src="https://es.educaplay.com/juego/24213491-busqueda_de_ia.html"></iframe>
+    </div>
+
+    <!-- Video explicativo -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-video"></i>
+        <h4 class="mb-0">Video Explicativo</h4>
+      </div>
+      <div class="ratio ratio-16x9">
+        <iframe src="https://www.youtube.com/embed/LilD-Kftl_A?si=6tEUbAVu6cMQBwc_" title="YouTube video player" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Generador de Meme -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-image"></i>
+        <h4 class="mb-0">¡Crea tu meme con IA!</h4>
+      </div>
+      <p>Cuando termines el quiz, accede a DeepSeek para generar un meme con base en tu puntaje. Por ejemplo:</p>
+      <ul>
+        <li><em>"¡Acertaste 7/10! Eres más listo que Siri 🎯"</em></li>
+        <li><em>"Solo 3/10... Alexa se ríe de ti 🤖💥"</em></li>
+      </ul>
+      <p>Luego puedes combinar este texto con una plantilla divertida usando Canva o DALL·E.</p>
+      <a href="https://chat.deepseek.com" target="_blank" class="btn btn-gradient mt-2">Ir a DeepSeek</a>
+    </div>
+
+    <!-- Navegación -->
+    <section class="text-center mt-4 mb-5">
+      <a href="modulo2" class="btn btn-gradient me-3">⬅ Anterior</a>
+      <a href="modulo4" class="btn btn-gradient">Siguiente ➡</a>
+    </section>
+  </div>
+
+  <!-- Botón flotante -->
+  <a href="https://chat.deepseek.com" target="_blank" class="floating-btn" title="Asistente IA (DeepSeek)">
+    <i class="fas fa-robot"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

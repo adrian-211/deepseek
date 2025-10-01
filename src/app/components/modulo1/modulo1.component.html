@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Dónde está la IA?</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #a0f5d8, #9bcbfc);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar-custom {
+      background: linear-gradient(to right, #3b82f6, #9333ea);
+    }
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: white;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: #ffe58f;
+    }
+
+    .section-card {
+      background-color: rgb(245, 255, 250);
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      margin-bottom: 30px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .section-header i {
+      font-size: 1.6rem;
+      color: #4f46e5;
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #0d6efd;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .floating-btn:hover {
+      background-color: #0b5ed7;
+      transform: scale(1.05);
+    }
+
+     .btn-gradient {
+      background: linear-gradient(45deg, #6c63ff, #3f8cff);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(45deg, #564fd4, #0ba5c5);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    ul li {
+      margin-bottom: 8px;
+    }
+
+     #navegacion {
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><i class="fas fa-lightbulb"></i> Módulos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarModules">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarModules">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo1']"><i class="fas fa-home"></i> Módulo 1</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo2']"><i class="fas fa-briefcase"></i> Módulo 2</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo3']"><i class="fas fa-brain"></i> Módulo 3</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo4']"><i class="fas fa-cogs"></i> Módulo 4</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/modulo5']"><i class="fas fa-info-circle"></i> Créditos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="container mt-5">
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-location-arrow"></i>
+        <h2 class="mb-0">¿Dónde está la IA?</h2>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-bullseye"></i>
+        <h4 class="mb-0">¿Dónde la encontramos?</h4>
+      </div>
+      <p>La inteligencia artificial (IA) es como un asistente invisible que aprende, analiza información y nos facilita la vida.</p>
+      <ul>
+        <li><strong>En casa:</strong> Asistentes de voz que responden preguntas y ponen música.</li>
+        <li><strong>En el teléfono:</strong> Apps que sugieren canciones o traducen idiomas.</li>
+        <li><strong>En la escuela:</strong> Herramientas que explican temas y ayudan a resolver problemas.</li>
+        <li><strong>En videojuegos:</strong> Personajes inteligentes que hacen los juegos más divertidos.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-question-circle"></i>
+        <h4 class="mb-0">¿Puedes identificar otras aplicaciones de IA en tu entorno?</h4>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-tools"></i>
+        <h4 class="mb-0">Herramientas</h4>
+      </div>
+      <ul>
+        <li>🧠 DeepSeek (chat)</li>
+        <li>🎨 Genially (interactivo)</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-tasks"></i>
+        <h4 class="mb-0">¿Qué actividades podemos hacer con DeepSeek?</h4>
+      </div>
+      <p>DeepSeek es una IA muy divertida. Mira lo que puedes hacer con ella:</p>
+      <ul>
+        <li>🔍 <strong>Buscar información:</strong> Ciencia, historia, animales, y más.</li>
+        <li>🧩 <strong>Resolver problemas:</strong> Matemáticas y acertijos paso a paso.</li>
+        <li>✍️ <strong>Crear cuentos:</strong> Personajes, aventuras e historias únicas.</li>
+        <li>🤖 <strong>Aprender a programar:</strong> Inicia en el mundo de la tecnología.</li>
+        <li>🌍 <strong>Explorar curiosidades:</strong> Misterios del océano o del espacio.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-info"></i>
+        <h4 class="mb-0">¿Qué es la IA en la vida cotidiana y en la educación?</h4>
+      </div>
+      <p>La IA está en nuestras vidas: buscamos con ella en internet, usamos asistentes virtuales o recibimos recomendaciones personalizadas.</p>
+      <p>En la educación, personaliza el aprendizaje y potencia la creatividad. Mira este contenido interactivo:</p>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-video"></i>
+        <h4 class="mb-0">Video explicativo</h4>
+      </div>
+      <div class="ratio ratio-16x9">
+        <iframe src="https://www.youtube.com/embed/fsxfPDOznXE?si=B7udGFKw3UfFmla7" title="YouTube video player" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-play-circle"></i>
+        <h4 class="mb-0">Contenido Interactivo</h4>
+      </div>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+        <iframe
+          title="Inteligencia Artificial en la vida diaria y educación"
+          frameborder="0"
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+          src="https://view.genially.com/6846659f22462d0b622af324"
+          allowfullscreen
+          scrolling="yes"
+          allowscriptaccess="always">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Navegación -->
+    <section class="text-center mt-4">
+      <a href="inicio" class="btn btn-gradient me-3">⬅ Anterior</a>
+      <a href="modulo2" class="btn btn-gradient">Siguiente ➡</a>
+    </section>
+  </div>
+
+  <!-- Botón flotante -->
+  <a href="https://chat.deepseek.com" target="_blank" class="floating-btn" title="Asistente IA (DeepSeek)">
+    <i class="fas fa-robot"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

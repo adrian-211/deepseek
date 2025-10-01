@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inteligencia Artificial para Jóvenes</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #98e0f7;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    .navbar-custom {
+      background-color: #6c63ff;
+    }
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: white;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: #ffdd57;
+    }
+
+    .section-title {
+      color: #6c63ff;
+      font-weight: 600;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .content-section {
+      padding: 40px 15px;
+    }
+
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .iframe-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    }
+
+    footer {
+      background-color: #6c63ff;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 60px;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(45deg, #6c63ff, #3f8cff);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(45deg, #564fd4, #0ba5c5);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-custom {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(45deg, #6c63ff, #3f8cff);
+      color: white;
+      border-radius: 50%;
+      padding: 15px 18px;
+      font-size: 20px;
+      z-index: 999;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .floating-btn:hover {
+      background: linear-gradient(45deg, #564fd4, #0ba5c5);
+      transform: scale(1.1);
+      color: #fff;
+    }
+
+    .padlet-embed {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    #navegacion {
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menú -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><i class="fas fa-lightbulb"></i> Módulos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarModules" aria-controls="navbarModules" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarModules">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/modulo1"><i class="fas fa-home"></i> Módulo 1</a></li>
+          <li class="nav-item"><a class="nav-link" href="/modulo2"><i class="fas fa-briefcase"></i> Módulo 2</a></li>
+          <li class="nav-item"><a class="nav-link" href="/modulo3"><i class="fas fa-brain"></i> Módulo 3</a></li>
+          <li class="nav-item"><a class="nav-link" href="/modulo4"><i class="fas fa-cogs"></i> Módulo 4</a></li>
+          <li class="nav-item"><a class="nav-link" href="/modulo5"><i class="fas fa-info-circle"></i> Créditos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="container content-section">
+    <h2 class="section-title">Descubriendo la tecnología en tu rutina</h2>
+    <p class="text-center mb-4 px-3">
+      La inteligencia artificial (IA) está en muchas actividades que realizamos cada día, aunque no siempre nos demos cuenta.<br>
+      Desde la mañana hasta la noche, diferentes herramientas de IA nos ayudan a aprender, jugar y comunicarnos de manera más fácil y divertida.
+    </p>
+
+    <ul class="mb-5">
+      <li><strong>☀️ Por la mañana:</strong> Apps de voz informan el clima y tus tareas. La IA sugiere música para empezar bien el día.</li>
+      <li><strong>📚 En la escuela:</strong> DeepSeek responde preguntas y explica ejercicios. Juegos con IA te ayudan a aprender idiomas y más.</li>
+      <li><strong>🎮 Tiempo libre:</strong> Los videojuegos usan IA para personajes más reales. También hay apps de dibujo que te ayudan a mejorar.</li>
+      <li><strong>🌙 Antes de dormir:</strong> Asistentes leen cuentos o recomiendan libros. También sugieren videos y juegos para relajarte.</li>
+    </ul>
+
+    <!-- Video -->
+    <div class="iframe-container mb-5">
+      <iframe src="https://www.youtube.com/embed/4xsFFORTGnw?si=iiuZFAfIbXz3LLzu" title="Video sobre IA" allowfullscreen></iframe>
+    </div>
+
+    <!-- Tarjetas informativas -->
+    <h2 class="section-title">💡 Descubre más sobre la Inteligencia Artificial</h2>
+    <div class="row g-4 mt-3">
+      <div class="col-md-6">
+        <div class="card card-custom p-4 h-100">
+          <h5 class="card-title">🔎 Datos interesantes</h5>
+          <ul class="mb-0">
+            <li>Reconoce rostros y desbloquea dispositivos.</li>
+            <li>Pinta, escribe y compone música.</li>
+            <li>Traduce idiomas en tiempo real.</li>
+            <li>Deep Blue venció a un campeón mundial de ajedrez en 1997.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card card-custom p-4 h-100">
+          <h5 class="card-title">✅ Ventajas</h5>
+          <ul class="mb-0">
+            <li>Explica temas de forma interactiva.</li>
+            <li>Organiza tus tareas y ahorra tiempo.</li>
+            <li>Ayuda a crear arte e historias.</li>
+            <li>Hace los juegos más desafiantes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card card-custom p-4 h-100">
+          <h5 class="card-title">❌ Desventajas</h5>
+          <ul class="mb-0">
+            <li>Puede generar dependencia tecnológica.</li>
+            <li>Riesgo de pérdida de privacidad.</li>
+            <li>A veces se equivoca en sus respuestas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card card-custom p-4 h-100">
+          <h5 class="card-title">💡 Consejos para usarla bien</h5>
+          <ul class="mb-0">
+            <li>Aprende con ella, pero también sin ella.</li>
+            <li>No compartas datos personales.</li>
+            <li>Combina tu creatividad con la IA.</li>
+            <li>Explora las herramientas más útiles para ti.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Padlet -->
+    <div class="mt-5 padlet-embed" style="height:720px;">
+      <iframe src="https://padlet.com/embed/wq649xtwf3tqnwps?play=1" allow="camera;microphone;geolocation;display-capture;clipboard-write;clipboard-read" style="width:100%;height:100%;" allowfullscreen></iframe>
+    </div>
+
+    <!-- Próximamente -->
+    <div class="text-center mt-4">
+      <p><strong>Próximamente:</strong> Actividades interactivas con H5P, retroalimentación con DeepSeek y más sorpresas divertidas.</p>
+    </div>
+
+    <!-- Navegación -->
+    <section id="navegacion" class="text-center">
+      <a href="modulo1" class="btn btn-gradient me-3">⬅ Anterior</a>
+      <a href="modulo3" class="btn btn-gradient">Siguiente ➡</a>
+    </section>
+  </div>
+
+  <!-- Botón flotante -->
+  <a href="https://chat.deepseek.com" target="_blank" class="floating-btn" title="Asistente IA (DeepSeek)">
+    <i class="fas fa-robot"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Inteligencia Artificial para Jóvenes - Proyecto Educativo</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
